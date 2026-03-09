@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.clawd.{AGENT_NAME}</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/path/to/clawd/{AGENT_NAME}/daemon.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/path/to/clawd/{AGENT_NAME}</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/path/to/clawd/{AGENT_NAME}/logs/stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/path/to/clawd/{AGENT_NAME}/logs/stderr.log</string>
+
+    <key>ThrottleInterval</key>
+    <integer>60</integer>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>TELEGRAM_BOT_TOKEN</key>
+        <string>{REDACTED}</string>
+        <key>MEM0_API_KEY</key>
+        <string>{REDACTED}</string>
+    </dict>
+</dict>
+</plist>

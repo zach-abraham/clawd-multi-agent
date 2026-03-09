@@ -1,0 +1,28 @@
+[Unit]
+Description=Clawd HQ - {SERVICE_NAME}
+After=network.target
+
+[Service]
+Type=simple
+User={SERVICE_USER}
+WorkingDirectory=/opt/clawd/{WORKSPACE}
+ExecStart=/opt/clawd/{WORKSPACE}/venv/bin/python3 {SCRIPT}.py
+Restart=on-failure
+RestartSec=30
+StartLimitBurst=5
+StartLimitIntervalSec=300
+
+# Environment (load from env file, never hardcode secrets)
+EnvironmentFile=/opt/clawd/{WORKSPACE}/.env
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=clawd-{SERVICE_NAME}
+
+# Resource limits
+MemoryMax=512M
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target

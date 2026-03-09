@@ -1,0 +1,25 @@
+# Secrets
+.env
+*.env.local
+credentials.json
+
+# Data
+*.db
+*.sqlite
+*.pkl
+*.pickle
+data/
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
